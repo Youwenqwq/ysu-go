@@ -1,0 +1,7 @@
+# Binaries & build artifacts
+/ysu
+/bin/
+/dist/
+*.exe
+*.test
+*.out
