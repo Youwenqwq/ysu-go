@@ -7,6 +7,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"runtime/debug"
 	"strings"
 	"time"
 
@@ -23,7 +24,42 @@ import (
 	"github.com/Youwenqwq/ysu-go/xkjs"
 )
 
-const version = "0.1.0"
+// Populated via -ldflags "-X main.version=..." at build time.
+var (
+	version = "dev"
+	commit  = ""
+	date    = ""
+)
+
+func versionString() string {
+	v := strings.TrimSpace(version)
+	if v == "" || v == "dev" {
+		if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+			v = info.Main.Version
+		}
+	}
+	v = strings.TrimPrefix(v, "v")
+	if v == "" {
+		v = "dev"
+	}
+
+	label := v
+	if v != "dev" {
+		label = "v" + v
+	}
+
+	var meta []string
+	if commit != "" {
+		meta = append(meta, commit)
+	}
+	if date != "" {
+		meta = append(meta, date)
+	}
+	if len(meta) > 0 {
+		return fmt.Sprintf("%s (%s)", label, strings.Join(meta, ", "))
+	}
+	return label
+}
 
 type globalOpts struct {
 	jsonOut  bool
@@ -75,7 +111,7 @@ func main() {
 		return
 	}
 	if sub == "version" || sub == "--version" || sub == "-v" {
-		fmt.Printf("ysu v%s — A Go CLI for Yanshan University services.\nBirD Dream! It's YsuGO!!!!!\n", version)
+		fmt.Printf("ysu %s — A Go CLI for Yanshan University services.\nBirD Dream! It's YsuGO!!!!!\n", versionString())
 		return
 	}
 

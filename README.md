@@ -16,6 +16,8 @@
 ## 安装
 
 ```bash
+# 直接下载预编译二进制（推荐）：前往 GitHub Releases 页面下载对应平台压缩包
+
 # 作为 Go SDK 引入
 go get github.com/Youwenqwq/ysu-go
 
