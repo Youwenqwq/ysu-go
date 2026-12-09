@@ -75,7 +75,7 @@ func main() {
 		return
 	}
 	if sub == "version" || sub == "--version" || sub == "-v" {
-		fmt.Printf("ysu v%s — BirD Dream! It's YsuGO!!!!!（上一辈子早八吗？）\n", version)
+		fmt.Printf("ysu v%s — A Go CLI for Yanshan University services.\nBirD Dream! It's YsuGO!!!!!\n", version)
 		return
 	}
 
