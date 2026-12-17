@@ -24,19 +24,19 @@ func TestSCXTQueries(t *testing.T) {
 		switch {
 		case strings.Contains(r.URL.Path, "/authserver/login"):
 			r2 := r.Clone(r.Context())
-			r2.URL, _ = r.URL.Parse("http://202.206.247.49/ysu_pt/System/Home/Index")
+			r2.URL, _ = r.URL.Parse("https://cxcypt.ysu.edu.cn/ysu_pt/System/Home/Index")
 			return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader("ok")), Request: r2}, nil
 		case strings.Contains(r.URL.Path, "AccessSubsystem"):
 			return &http.Response{
 				StatusCode: 302,
-				Header:     http.Header{"Location": []string{"http://202.206.247.49/ysu_xf/authserver/access?ticket=xyz"}},
+				Header:     http.Header{"Location": []string{"https://cxcypt.ysu.edu.cn/ysu_xf/authserver/access?ticket=xyz"}},
 				Body:       io.NopCloser(strings.NewReader("")),
 				Request:    r,
 			}, nil
 		case strings.Contains(r.URL.Path, "authserver/access"):
 			return &http.Response{
 				StatusCode: 302,
-				Header:     http.Header{"Location": []string{"http://202.206.247.49/ysu_xf/System/Home/Index"}},
+				Header:     http.Header{"Location": []string{"https://cxcypt.ysu.edu.cn/ysu_xf/System/Home/Index"}},
 				Body:       io.NopCloser(strings.NewReader("")),
 				Request:    r,
 			}, nil
