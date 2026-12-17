@@ -1,4 +1,4 @@
-package scxt_test
+package cxcypt_test
 
 import (
 	"context"
@@ -9,16 +9,16 @@ import (
 
 	"github.com/Youwenqwq/ysu-go/cas"
 	"github.com/Youwenqwq/ysu-go/internal/httpx"
-	"github.com/Youwenqwq/ysu-go/scxt"
+	"github.com/Youwenqwq/ysu-go/cxcypt"
 )
 
 type rtFunc func(*http.Request) (*http.Response, error)
 
 func (f rtFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-func TestSCXTQueries(t *testing.T) {
+func TestCXCYPTQueries(t *testing.T) {
 	casClient := cas.NewClient(nil, httpx.WithMinDelay(0))
-	sc := scxt.NewClient(casClient)
+	sc := cxcypt.NewClient(casClient)
 
 	rt := rtFunc(func(r *http.Request) (*http.Response, error) {
 		switch {

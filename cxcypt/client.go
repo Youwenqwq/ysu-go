@@ -1,5 +1,5 @@
-// Package scxt implements YSU innovation credit (双创学分认定) queries.
-package scxt
+// Package cxcypt implements YSU innovation credit (双创学分认定) queries.
+package cxcypt
 
 import (
 	"context"
@@ -106,7 +106,7 @@ type LibraryActivity struct {
 	Raw       map[string]string `json:"raw,omitempty"`
 }
 
-// Client is the scxt client.
+// Client is the cxcypt client.
 type Client struct {
 	cas  *cas.Client
 	http *httpx.Client
@@ -115,7 +115,7 @@ type Client struct {
 	authorized bool
 }
 
-// NewClient creates an scxt Client.
+// NewClient creates a cxcypt Client.
 func NewClient(casClient *cas.Client) *Client {
 	ua := ""
 	if casClient != nil && casClient.HTTPClient() != nil {
@@ -150,13 +150,13 @@ func (c *Client) ensureAuthorized(ctx context.Context) error {
 	req.Header.Set("Referer", PtHomeURL)
 	resp, err := c.http.DoNoRedirect(req)
 	if err != nil {
-		return fmt.Errorf("scxt: subsystem bridge failed: %w", err)
+		return fmt.Errorf("cxcypt: subsystem bridge failed: %w", err)
 	}
 	_, _ = httpx.ReadBody(resp)
 	ticketURL := resp.Header.Get("Location")
 	if (resp.StatusCode != http.StatusMovedPermanently && resp.StatusCode != http.StatusFound) ||
 		!strings.Contains(ticketURL, "authserver/access") {
-		return fmt.Errorf("scxt: subsystem bridge did not issue access ticket (%d -> %q)", resp.StatusCode, ticketURL)
+		return fmt.Errorf("cxcypt: subsystem bridge did not issue access ticket (%d -> %q)", resp.StatusCode, ticketURL)
 	}
 
 	tReq, err := http.NewRequestWithContext(ctx, http.MethodGet, ticketURL, nil)
@@ -166,11 +166,11 @@ func (c *Client) ensureAuthorized(ctx context.Context) error {
 	tReq.Header.Set("Referer", PtHomeURL)
 	tResp, err := c.http.DoNoRedirect(tReq)
 	if err != nil {
-		return fmt.Errorf("scxt: access ticket consumption failed: %w", err)
+		return fmt.Errorf("cxcypt: access ticket consumption failed: %w", err)
 	}
 	_, _ = httpx.ReadBody(tResp)
 	if tResp.StatusCode != http.StatusMovedPermanently && tResp.StatusCode != http.StatusFound {
-		return fmt.Errorf("scxt: access ticket rejected (%d)", tResp.StatusCode)
+		return fmt.Errorf("cxcypt: access ticket rejected (%d)", tResp.StatusCode)
 	}
 
 	if landing := tResp.Header.Get("Location"); landing != "" {
@@ -197,7 +197,7 @@ func (c *Client) getPageAbs(ctx context.Context, targetURL string) error {
 	}
 	_, _ = httpx.ReadBody(resp)
 	if resp.StatusCode >= 400 {
-		return fmt.Errorf("scxt: HTTP %d from %s", resp.StatusCode, targetURL)
+		return fmt.Errorf("cxcypt: HTTP %d from %s", resp.StatusCode, targetURL)
 	}
 	return nil
 }
@@ -221,10 +221,10 @@ func (c *Client) getPage(ctx context.Context, path string, params url.Values) (s
 	}
 	if resp.Request != nil && resp.Request.URL != nil &&
 		strings.EqualFold(strings.TrimRight(resp.Request.URL.Path, "/"), LoginPath) {
-		return "", fmt.Errorf("scxt: session expired")
+		return "", fmt.Errorf("cxcypt: session expired")
 	}
 	if resp.StatusCode >= 400 {
-		return "", fmt.Errorf("scxt: HTTP %d from %s", resp.StatusCode, u)
+		return "", fmt.Errorf("cxcypt: HTTP %d from %s", resp.StatusCode, u)
 	}
 	return string(b), nil
 }
@@ -363,7 +363,7 @@ func (c *Client) QueryCreditSummary(ctx context.Context) (CreditSummary, error) 
 		return CreditSummary{}, err
 	}
 	if len(tbl.Rows) == 0 {
-		return CreditSummary{}, fmt.Errorf("scxt: no summary row found")
+		return CreditSummary{}, fmt.Errorf("cxcypt: no summary row found")
 	}
 	cols := colMap(tbl.Headers)
 	r := tbl.Rows[0]

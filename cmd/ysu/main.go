@@ -19,7 +19,7 @@ import (
 	"github.com/Youwenqwq/ysu-go/jwmobile"
 	"github.com/Youwenqwq/ysu-go/jwxt"
 	"github.com/Youwenqwq/ysu-go/ldxt"
-	"github.com/Youwenqwq/ysu-go/scxt"
+	"github.com/Youwenqwq/ysu-go/cxcypt"
 	"github.com/Youwenqwq/ysu-go/xgxt"
 	"github.com/Youwenqwq/ysu-go/xkjs"
 )
@@ -144,8 +144,8 @@ func main() {
 		out, err = cmdWarnings(ctx, rest, &g)
 	case "xgxt":
 		out, err = cmdXGXT(ctx, rest, &g)
-	case "scxt":
-		out, err = cmdSCXT(ctx, rest, &g)
+	case "cxcypt":
+		out, err = cmdCXCYPT(ctx, rest, &g)
 	case "ldxt":
 		out, err = cmdLDXT(ctx, rest, &g)
 	case "xkjs":
@@ -556,13 +556,13 @@ func cmdXGXT(ctx context.Context, args []string, g *globalOpts) (any, error) {
 	}
 }
 
-func cmdSCXT(ctx context.Context, args []string, g *globalOpts) (any, error) {
-	fs := flag.NewFlagSet("scxt", flag.ContinueOnError)
+func cmdCXCYPT(ctx context.Context, args []string, g *globalOpts) (any, error) {
+	fs := flag.NewFlagSet("cxcypt", flag.ContinueOnError)
 	bindGlobalFlags(fs, g)
 	if err := fs.Parse(args); err != nil {
 		return nil, err
 	}
-	sc := scxt.NewClient(newCASClient(*g, true))
+	sc := cxcypt.NewClient(newCASClient(*g, true))
 	action := "summary"
 	if fs.NArg() > 0 {
 		action = fs.Arg(0)
@@ -577,7 +577,7 @@ func cmdSCXT(ctx context.Context, args []string, g *globalOpts) (any, error) {
 	case "activities":
 		return sc.QueryActivities(ctx, 1)
 	default:
-		return nil, fmt.Errorf("unknown scxt action: %s", action)
+		return nil, fmt.Errorf("unknown cxcypt action: %s", action)
 	}
 }
 
@@ -671,7 +671,7 @@ Commands:
   completion  查询学业完成度（--detail）
   warnings    查询学业预警
   xgxt        学工综合测评（terms|result|radar|years）
-  scxt        双创学分系统（summary|records|competitions|activities）
+  cxcypt        双创学分系统（summary|records|competitions|activities）
   ldxt        劳动教育系统（summary|records|enroll）
   xkjs        学科竞赛人员搜索（students|teachers）
   mobile      移动教务当前课程与签到活动
