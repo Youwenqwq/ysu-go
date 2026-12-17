@@ -17,12 +17,12 @@ import (
 )
 
 const (
-	PtBaseURL           = "http://202.206.247.49/ysu_pt"
+	PtBaseURL           = "https://cxcypt.ysu.edu.cn/ysu_pt"
 	PtCASLoginURL       = PtBaseURL + "/UnifiedAuth/CASLogin"
 	SubsystemBridgePath = "/System/Platform/AccessSubsystem/e309020b-113b-405a-8489-62910994b2a7"
 	PtHomeURL           = PtBaseURL + "/System/Home/Index"
 
-	BaseURL           = "http://202.206.247.49/ysu_xkjs"
+	BaseURL           = "https://cxcypt.ysu.edu.cn/ysu_xkjs"
 	LoginPath         = "/System/User/Login"
 	HomePath          = "/System/Home/Index"
 	SearchStudentPath = "/CompetitionStudent/Apply/SearchStudentPageList"

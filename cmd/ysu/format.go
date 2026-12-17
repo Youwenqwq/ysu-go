@@ -11,7 +11,7 @@ import (
 	"github.com/Youwenqwq/ysu-go/jwmobile"
 	"github.com/Youwenqwq/ysu-go/jwxt"
 	"github.com/Youwenqwq/ysu-go/ldxt"
-	"github.com/Youwenqwq/ysu-go/scxt"
+	"github.com/Youwenqwq/ysu-go/cxcypt"
 	"github.com/Youwenqwq/ysu-go/xgxt"
 	"github.com/Youwenqwq/ysu-go/xkjs"
 )
@@ -133,7 +133,7 @@ func formatHuman(w io.Writer, v any) {
 			rows = append(rows, []string{t.Year, t.Term, t.Display, boolCN(t.IsDefault)})
 		}
 		printTable(w, []string{"学年", "学期", "名称", "默认"}, rows)
-	case scxt.CreditSummary:
+	case cxcypt.CreditSummary:
 		printKV(w, [][2]string{
 			{"学号", x.StudentID},
 			{"姓名", x.Name},
@@ -144,7 +144,7 @@ func formatHuman(w io.Writer, v any) {
 			{"成绩", x.Grade},
 			{"双创总学分", fmtNum(x.TotalCredits)},
 		})
-	case []scxt.CreditRecord:
+	case []cxcypt.CreditRecord:
 		if len(x) == 0 {
 			fmt.Fprintln(w, "暂无双创学分记录")
 			return
@@ -156,14 +156,14 @@ func formatHuman(w io.Writer, v any) {
 			})
 		}
 		printTable(w, []string{"年份", "项目名称", "大类", "获奖等级", "学分", "状态"}, rows)
-	case scxt.CatalogPage[scxt.Competition]:
+	case cxcypt.CatalogPage[cxcypt.Competition]:
 		fmt.Fprintf(w, "第 %d/%d 页，共 %d 条\n", x.PageIndex, x.TotalPages, x.TotalRecords)
 		rows := make([][]string, 0, len(x.Items))
 		for _, it := range x.Items {
 			rows = append(rows, []string{it.Code, it.Name, it.CategoryMajor, it.CategoryMinor, boolCN(it.IsEnabled)})
 		}
 		printTable(w, []string{"编码", "竞赛名称", "大类", "小类", "启用"}, rows)
-	case scxt.CatalogPage[scxt.LibraryActivity]:
+	case cxcypt.CatalogPage[cxcypt.LibraryActivity]:
 		fmt.Fprintf(w, "第 %d/%d 页，共 %d 条\n", x.PageIndex, x.TotalPages, x.TotalRecords)
 		rows := make([][]string, 0, len(x.Items))
 		for _, it := range x.Items {
