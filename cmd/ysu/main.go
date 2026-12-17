@@ -671,7 +671,7 @@ Commands:
   completion  查询学业完成度（--detail）
   warnings    查询学业预警
   xgxt        学工综合测评（terms|result|radar|years）
-  cxcypt        双创学分系统（summary|records|competitions|activities）
+  cxcypt      双创学分系统（summary|records|competitions|activities）
   ldxt        劳动教育系统（summary|records|enroll）
   xkjs        学科竞赛人员搜索（students|teachers）
   mobile      移动教务当前课程与签到活动
