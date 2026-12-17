@@ -27,7 +27,7 @@ func TestSearchStudentsAndTeachers(t *testing.T) {
 			r2.URL, _ = r.URL.Parse("https://cxcypt.ysu.edu.cn/ysu_pt/System/Home/Index")
 			return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader("ok")), Request: r2}, nil
 		case strings.Contains(r.URL.Path, "AccessSubsystem"):
-			if got, want := r.URL.String(), "https://cxcypt.ysu.edu.cn/ysu_pt/System/Platform/AccessSubsystem/e3090712-0609-404a-ade1-6a76ad8d90b1"; got != want {
+			if got, want := r.URL.String(), "https://cxcypt.ysu.edu.cn/ysu_pt/System/Platform/AccessSubsystem/e309020b-113b-405a-8489-62910994b2a7"; got != want {
 				t.Errorf("subsystem bridge URL = %q, want %q", got, want)
 			}
 			return &http.Response{

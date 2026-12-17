@@ -19,7 +19,7 @@ import (
 const (
 	PtBaseURL           = "https://cxcypt.ysu.edu.cn/ysu_pt"
 	PtCASLoginURL       = PtBaseURL + "/UnifiedAuth/CASLogin"
-	SubsystemBridgePath = "/System/Platform/AccessSubsystem/e3090712-0609-404a-ade1-6a76ad8d90b1"
+	SubsystemBridgePath = "/System/Platform/AccessSubsystem/e309020b-113b-405a-8489-62910994b2a7"
 	PtHomeURL           = PtBaseURL + "/System/Home/Index"
 
 	BaseURL           = "https://cxcypt.ysu.edu.cn/ysu_xkjs"
