@@ -27,13 +27,13 @@ const (
 	CasCookieDomain      = "cer.ysu.edu.cn"
 )
 
-// DefaultCredentialPath returns ~/.config/ysu-sdk/cas.json.
+// DefaultCredentialPath returns ~/.config/ysu-go/cas.json.
 func DefaultCredentialPath() string {
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {
 		return "cas.json"
 	}
-	return filepath.Join(home, ".config", "ysu-sdk", "cas.json")
+	return filepath.Join(home, ".config", "ysu-go", "cas.json")
 }
 
 // MFAMethod identifies supported second-factor methods.

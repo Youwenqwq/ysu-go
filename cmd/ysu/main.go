@@ -680,6 +680,6 @@ Commands:
 Common Flags:
   --json      以 JSON 格式输出
   --raw       在输出中包含上游原始 raw 字段（默认隐藏）
-  --cred      CAS 凭据文件路径（默认 ~/.config/ysu-sdk/cas.json）
+  --cred      CAS 凭据文件路径（默认 ~/.config/ysu-go/cas.json）
   --delay     连续请求最小间隔（毫秒，默认 100）`)
 }
